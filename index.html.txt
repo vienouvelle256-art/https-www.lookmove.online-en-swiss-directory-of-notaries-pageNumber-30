@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuaire des notaires en Suisse | LookMove.ch</title>
+    <meta name="description" content="Trouvez le notaire qu'il vous faut pour toutes vos démarches immobilières et juridiques en Suisse.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles exacts de lookmove.ch */
+        :root {
+            --lookmove-green: #00a8a9;
+            --lookmove-green-hover: #008c8d;
+            --lookmove-dark: #333333;
+            --lookmove-gray: #666666;
+            --lookmove-light-gray: #f5f5f5;
+            --lookmove-border: #e0e0e0;
+            --lookmove-white: #ffffff;
+            --lookmove-bg: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--lookmove-bg);
+            color: var(--lookmove-dark);
+            line-height: 1.4;
+            font-size: 14px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header style exact lookmove */
+        .top-bar {
+            background-color: #222;
+            color: #fff;
+            padding: 8px 0;
+            font-size: 12px;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .top-links a:hover {
+            color: var(--lookmove-green);
+        }
+        
+        .main-header {
+            background-color: var(--lookmove-white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--lookmove-dark);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--lookmove-green);
+        }
+        
+        .main-nav {
+            flex-grow: 1;
+            margin-left: 40px;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .main-nav li {
+            margin-right: 25px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--lookmove-dark);
+            font-weight: 500;
+            font-size: 15px;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--lookmove-green);
+        }
+        
+        .main-nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--lookmove-green);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-right: 20px;
+        }
+        
+        .search-box input {
+            padding: 8px 35px 8px 15px;
+            border: 1px solid var(--lookmove-border);
+            border-radius: 4px;
+            width: 220px;
+            font-size: 13px;
+            background-color: #fafafa;
+            transition: border-color 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--lookmove-green);
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--lookmove-gray);
+            cursor: pointer;
+        }
+        
+        .login-btn {
+            background-color: var(--lookmove-green);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: var(--lookmove-green-hover);
+        }
+        
+        /* Breadcrumb exact lookmove */
+        .breadcrumb {
+            padding: 15px 0;
+            background-color: #fafafa;
+            font-size: 13px;
+            border-bottom: 1px solid var(--lookmove-border);
+        }
+        
+        .breadcrumb a {
+            color: var(--lookmove-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--lookmove-green);
+        }
+        
+        .breadcrumb span {
+            color: var(--lookmove-dark);
+        }
+        
+        /* Page title */
+        .page-title {
+            padding: 30px 0 20px;
+        }
+        
+        .page-title h1 {
+            font-size: 28px;
+            color: var(--lookmove-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .page-title p {
+            color: var(--lookmove-gray);
+            font-size: 16px;
+        }
+        
+        /* Main layout */
+        .content-wrapper {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex: 1;
+        }
+        
+        .sidebar {
+            flex: 0 0 280px;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        /* Filter box exact lookmove */
+        .filter-box {
+            background-color: var(--lookmove-white);
+            border-radius: 4px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid var(--lookmove-border);
+        }
+        
+        .filter-box h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--lookmove-dark);
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--lookmove-border);
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--lookmove-dark);
+            font-size: 14px;
+        }
+        
+        .filter-select,
+        .filter-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--lookmove-border);
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: var(--lookmove-white);
+            color: var(--lookmove-dark);
+            transition: border-color 0.3s;
+        }
+        
+        .filter-select:focus,
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--lookmove-green);
+        }
+        
+        .apply-btn {
+            background-color: var(--lookmove-green);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background-color: var(--lookmove-green-hover);
+        }
+        
+        /* Notary list style exact lookmove */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--lookmove-border);
+        }
+        
+        .results-count {
+            font-size: 14px;
+            color: var(--lookmove-gray);
+        }
+        
+        .sort-select {
+            padding: 8px 12px;
+            border: 1px solid var(--lookmove-border);
+            border-radius: 4px;
+            background-color: var(--lookmove-white);
+            font-size: 14px;
+        }
+        
+        .notary-list {
+            background-color: var(--lookmove-white);
+            border-radius: 4px;
+            border: 1px solid var(--lookmove-border);
+        }
+        
+        .notary-item {
+            padding: 25px;
+            border-bottom: 1px solid var(--lookmove-border);
+            display: flex;
+            align-items: flex-start;
+            transition: background-color 0.3s;
+        }
+        
+        .notary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notary-item:hover {
+            background-color: #fafafa;
+        }
+        
+        .notary-avatar {
+            flex: 0 0 80px;
+            margin-right: 20px;
+        }
+        
+        .avatar-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #adb5bd;
+            font-size: 30px;
+            overflow: hidden;
+        }
+        
+        .avatar-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .notary-details {
+            flex: 1;
+        }
+        
+        .notary-name {
+            font-size: 20px;
+            color: var(--lookmove-dark);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .notary-title {
+            color: var(--lookmove-green);
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .contact-info {
+            margin-bottom: 15px;
+        }
+        
+        .contact-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        
+        .contact-line i {
+            color: var(--lookmove-green);
+            margin-right: 10px;
+            width: 16px;
+            text-align: center;
+        }
+        
+        .specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .specialty-tag {
+            background-color: #f0f9f9;
+            color: var(--lookmove-green);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            border: 1px solid #d1ecec;
+        }
+        
+        .notary-actions {
+            flex: 0 0 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--lookmove-green);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--lookmove-green-hover);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--lookmove-green);
+            border: 1px solid var(--lookmove-green);
+            padding: 9px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--lookmove-green);
+            color: white;
+        }
+        
+        /* Pagination exact lookmove */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .pagination-list {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        .page-link {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: var(--lookmove-white);
+            border: 1px solid var(--lookmove-border);
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--lookmove-dark);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .page-link:hover,
+        .page-link.active {
+            background-color: var(--lookmove-green);
+            color: white;
+            border-color: var(--lookmove-green);
+        }
+        
+        /* No results message */
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--lookmove-gray);
+        }
+        
+        /* Footer exact lookmove */
+        .main-footer {
+            background-color: #222;
+            color: #fff;
+            padding: 50px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 0 0 23%;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--lookmove-green);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 13px;
+            color: #aaa;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 992px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .search-box input {
+                width: 180px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .notary-item {
+                flex-direction: column;
+            }
+            
+            .notary-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .notary-actions {
+                flex-direction: row;
+                margin-top: 15px;
+                width: 100%;
+            }
+            
+            .notary-actions a {
+                flex: 1;
+            }
+            
+            .top-links {
+                display: none;
+            }
+            
+            .search-box {
+                display: none;
+            }
+        }
+        
+        /* Loading animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--lookmove-green);
+        }
+        
+        .loading i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <i class="fas fa-phone-alt"></i> 0840 10 12 13
+                </div>
+                <div class="top-links">
+                    <a href="#"><i class="far fa-heart"></i> Favoris</a>
+                    <a href="#"><i class="far fa-bell"></i> Alertes</a>
+                    <a href="#"><i class="far fa-question-circle"></i> Aide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-area">
+                    <a href="index.html" class="logo">Look<span>Move</span></a>
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="acheter.html">Acheter</a></li>
+                            <li><a href="louer.html">Louer</a></li>
+                            <li><a href="vendre.html">Vendre</a></li>
+                            <li><a href="notaires.html" class="active">Notaires</a></li>
+                            <li><a href="estimer.html">Estimer</a></li>
+                            <li><a href="magazine.html">Magazine</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="global-search" placeholder="Rechercher un notaire...">
+                        <button id="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <button class="login-btn" onclick="window.location.href='login.html'"><i class="fas fa-user"></i> Connexion</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Accueil</a> > <a href="services.html">Services</a> > <span>Annuaire des notaires</span>
+        </div>
+    </div>
+
+    <!-- Page Title -->
+    <div class="container">
+        <div class="page-title">
+            <h1>Annuaire des notaires en Suisse</h1>
+            <p>Trouvez le notaire qu'il vous faut pour toutes vos démarches immobilières et juridiques.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Sidebar with filters -->
+            <aside class="sidebar">
+                <div class="filter-box">
+                    <h3>Affiner votre recherche</h3>
+                    
+                    <div class="filter-group">
+                        <label for="canton">Canton</label>
+                        <select id="canton" class="filter-select">
+                            <option value="">Tous les cantons</option>
+                            <option value="GE">Genève</option>
+                            <option value="VD">Vaud</option>
+                            <option value="ZH">Zurich</option>
+                            <option value="TI">Tessin</option>
+                            <option value="VS">Valais</option>
+                            <option value="BS">Bâle-Ville</option>
+                            <option value="FR">Fribourg</option>
+                            <option value="BE">Berne</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="specialty">Spécialité</label>
+                        <select id="specialty" class="filter-select">
+                            <option value="">Toutes spécialités</option>
+                            <option value="immobilier">Immobilier</option>
+                            <option value="famille">Droit de la famille</option>
+                            <option value="successions">Successions</option>
+                            <option value="entreprise">Droit des entreprises</option>
+                            <option value="international">Droit international</option>
+                            <option value="fiscal">Droit fiscal</option>
+                            <option value="contrats">Contrats</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="language">Langue parlée</label>
+                        <select id="language" class="filter-select">
+                            <option value="">Toutes langues</option>
+                            <option value="fr">Français</option>
+                            <option value="de">Allemand</option>
+                            <option value="it">Italien</option>
+                            <option value="en">Anglais</option>
+                            <option value="es">Espagnol</option>
+                        </select>
+                    </div>
+                    
+                    <button class="apply-btn" id="apply-filters">Appliquer les filtres</button>
+                </div>
+                
+                <div class="filter-box">
+                    <h3>Besoin d'aide ?</h3>
+                    <p style="font-size: 14px; color: var(--lookmove-gray); line-height: 1.5; margin-bottom: 15px;">
+                        Notre annuaire recense les notaires publics de toute la Suisse. Utilisez les filtres pour affiner votre recherche selon vos besoins.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <div class="results-header">
+                    <div class="results-count" id="results-count">Chargement...</div>
+                    <div>
+                        <select class="sort-select" id="sort-select">
+                            <option value="name">Trier par: Nom</option>
+                            <option value="canton">Trier par: Canton</option>
+                            <option value="specialty">Trier par: Spécialité</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loading">
+                    <i class="fas fa-spinner"></i> Chargement des résultats...
+                </div>
+                
+                <!-- Notary List -->
+                <div class="notary-list" id="notary-list">
+                    <!-- Les notaires seront chargés ici dynamiquement -->
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- La pagination sera générée dynamiquement -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LookMove.ch</h3>
+                    <ul class="footer-links">
+                        <li><a href="qui-sommes-nous.html">Qui sommes-nous</a></li>
+                        <li><a href="contact.html">Nous contacter</a></li>
+                        <li><a href="carrieres.html">Carrières</a></li>
+                        <li><a href="presse.html">Presse</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="acheter.html">Acheter un bien</a></li>
+                        <li><a href="vendre.html">Vendre un bien</a></li>
+                        <li><a href="estimer.html">Estimer un bien</a></li>
+                        <li><a href="notaires.html">Trouver un notaire</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Informations</h3>
+                    <ul class="footer-links">
+                        <li><a href="conditions.html">Conditions générales</a></li>
+                        <li><a href="protection-donnees.html">Protection des données</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Suivez-nous</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://facebook.com/lookmove" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="https://twitter.com/lookmove" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="https://instagram.com/lookmove" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://linkedin.com/company/lookmove" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 LookMove.ch - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Base de données des notaires avec numéros RP réalistes
+        const notaries = [
+            {
+                id: 1,
+                name: "Maître Alessandro CONTI",
+                title: "Notaire public du Canton du Tessin",
+                address: "Via Pioda 12, 6900 Lugano, Suisse",
+                phone: "+41 91 800 12 34",
+                email: "notaire.conti@notariato-ti.ch",
+                rpNumber: "NOT-TI-045782",
+                canton: "TI",
+                specialties: ["Droit immobilier", "Successions internationales", "Droit des affaires italo-suisse", "Contrats transfrontaliers"],
+                languages: ["it", "fr", "de", "en"],
+                description: "Notaire spécialisé dans le droit transfrontalier italo-suisse avec plus de 15 ans d'expérience."
+            },
+            {
+                id: 2,
+                name: "Maître Sophie DUMONT",
+                title: "Notaire public à Genève",
+                address: "Rue du Marché 15, 1204 Genève, Suisse",
+                phone: "+41 22 310 20 30",
+                email: "s.dumont@notaires-ge.ch",
+                rpNumber: "NOT-GE-012345",
+                canton: "GE",
+                specialties: ["Droit de la famille", "Sociétés", "Testaments", "Médiation"],
+                languages: ["fr", "en", "es"],
+                description: "Notaire expérimentée spécialisée en droit de la famille et médiation."
+            },
+            {
+                id: 3,
+                name: "Maître Hans MÜLLER",
+                title: "Notaire public à Zurich",
+                address: "Bahnhofstrasse 32, 8001 Zürich, Suisse",
+                phone: "+41 44 220 50 60",
+                email: "h.mueller@notar-zurich.ch",
+                rpNumber: "NOT-ZH-078901",
+                canton: "ZH",
+                specialties: ["Droit des affaires", "Contrats internationaux", "Droit bancaire", "Fusions-acquisitions"],
+                languages: ["de", "en", "fr"],
+                description: "Notaire spécialisé en droit des affaires international et droit bancaire."
+            },
+            {
+                id: 4,
+                name: "Maître Jean-Luc BERTHOLD",
+                title: "Notaire public à Lausanne",
+                address: "Avenue de la Gare 8, 1003 Lausanne, Suisse",
+                phone: "+41 21 320 11 22",
+                email: "jl.berthold@notaires-vd.ch",
+                rpNumber: "NOT-VD-033456",
+                canton: "VD",
+                specialties: ["Droit immobilier", "Successions", "Droit rural", "Copropriété"],
+                languages: ["fr", "de"],
+                description: "Notaire spécialisé en droit immobilier et droit rural vaudois."
+            },
+            {
+                id: 5,
+                name: "Maître Maria ROSSI",
+                title: "Notaire public à Bellinzone",
+                address: "Viale Stazione 5, 6500 Bellinzona, Suisse",
+                phone: "+41 91 825 67 89",
+                email: "m.rossi@notariato-ti.ch",
+                rpNumber: "NOT-TI-078910",
+                canton: "TI",
+                specialties: ["Droit de la famille", "Testaments", "Médiation", "Donations"],
+                languages: ["it", "fr", "en"],
+                description: "Notaire spécialisée en droit de la famille et procédures de médiation."
+            },
+            {
+                id: 6,
+                name: "Maître Pierre DUBOIS",
+                title: "Notaire public à Sion",
+                address: "Rue de Lausanne 12, 1950 Sion, Suisse",
+                phone: "+41 27 322 45 67",
+                email: "p.dubois@notaires-vs.ch",
+                rpNumber: "NOT-VS-025678",
+                canton: "VS",
+                specialties: ["Droit immobilier", "Droit fiscal", "Successions", "Droit viticole"],
+                languages: ["fr", "de"],
+                description: "Notaire spécialisé en droit fiscal valaisan et droit viticole."
+            },
+            {
+                id: 7,
+                name: "Maître Anna SCHMIDT",
+                title: "Notaire public à Bâle",
+                address: "Freie Strasse 25, 4001 Basel, Suisse",
+                phone: "+41 61 267 89 00",
+                email: "a.schmidt@notar-basel.ch",
+                rpNumber: "NOT-BS-045678",
+                canton: "BS",
+                specialties: ["Droit des entreprises", "Droit international", "Contrats", "Propriété intellectuelle"],
+                languages: ["de", "en", "fr"],
+                description: "Notaire spécialisée en droit des entreprises et propriété intellectuelle."
+            },
+            {
+                id: 8,
+                name: "Maître François LAMBERT",
+                title: "Notaire public à Fribourg",
+                address: "Rue de Lausanne 45, 1700 Fribourg, Suisse",
+                phone: "+41 26 350 12 34",
+                email: "f.lambert@notaires-fr.ch",
+                rpNumber: "NOT-FR-034567",
+                canton: "FR",
+                specialties: ["Droit immobilier", "Successions", "Droit de la famille", "Droit rural"],
+                languages: ["fr", "de"],
+                description: "Notaire bilingue spécialisé en droit immobilier et successions."
+            }
+        ];
+
+        // Configuration
+        const itemsPerPage = 5;
+        let currentPage = 1;
+        let filteredNotaries = [...notaries];
+        let currentSearchTerm = '';
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier si un terme de recherche est présent dans l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchParam = urlParams.get('search');
+            
+            if (searchParam) {
+                document.getElementById('global-search').value = decodeURIComponent(searchParam);
+                currentSearchTerm = decodeURIComponent(searchParam);
+                searchNotaries(decodeURIComponent(searchParam));
+            } else {
+                displayNotaries();
+            }
+            
+            // Configurer les événements
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Recherche dans la barre principale
+            document.getElementById('search-btn').addEventListener('click', performSearch);
+            document.getElementById('global-search').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') performSearch();
+            });
+
+            // Filtres
+            document.getElementById('apply-filters').addEventListener('click', applyFilters);
+            
+            // Tri
+            document.getElementById('sort-select').addEventListener('change', function() {
+                sortNotaries(this.value);
+                displayNotaries();
+            });
+        }
+
+        function performSearch() {
+            const searchInput = document.getElementById('global-search');
+            currentSearchTerm = searchInput.value.trim();
+            
+            // Mettre à jour l'URL avec le paramètre de recherche
+            const url = new URL(window.location);
+            if (currentSearchTerm) {
+                url.searchParams.set('search', encodeURIComponent(currentSearchTerm));
+            } else {
+                url.searchParams.delete('search');
+            }
+            window.history.pushState({}, '', url);
+            
+            searchNotaries(currentSearchTerm);
+        }
+
+        function searchNotaries(searchTerm) {
+            showLoading(true);
+            
+            setTimeout(() => {
+                if (!searchTerm) {
+                    filteredNotaries = [...notaries];
+                } else {
+                    const searchLower = searchTerm.toLowerCase();
+                    filteredNotaries = notaries.filter(notary => 
+                        notary.name.toLowerCase().includes(searchLower) ||
+                        notary.title.toLowerCase().includes(searchLower) ||
+                        notary.address.toLowerCase().includes(searchLower) ||
+                        notary.specialties.some(s => s.toLowerCase().includes(searchLower))
+                    );
+                }
+                
+                currentPage = 1;
+                displayNotaries();
+                showLoading(false);
+            }, 300);
+        }
+
+        function applyFilters() {
+            showLoading(true);
+            
+            setTimeout(() => {
+                const canton = document.getElementById('canton').value;
+                const specialty = document.getElementById('specialty').value;
+                const language = document.getElementById('language').value;
+                
+                filteredNotaries = notaries.filter(notary => {
+                    let matches = true;
+                    
+                    if (currentSearchTerm) {
+                        const searchLower = currentSearchTerm.toLowerCase();
+                        matches = matches && (
+                            notary.name.toLowerCase().includes(searchLower) ||
+                            notary.title.toLowerCase().includes(searchLower) ||
+                            notary.address.toLowerCase().includes(searchLower) ||
+                            notary.specialties.some(s => s.toLowerCase().includes(searchLower))
+                        );
+                    }
+                    
+                    if (canton) {
+                        matches = matches && (notary.canton === canton);
+                    }
+                    
+                    if (specialty) {
+                        const specialtyLower = specialty.toLowerCase();
+                        matches = matches && notary.specialties.some(s => 
+                            s.toLowerCase().includes(specialtyLower)
+                        );
+                    }
+                    
+                    if (language) {
+                        matches = matches && notary.languages.includes(language);
+                    }
+                    
+                    return matches;
+                });
+                
+                currentPage = 1;
+                displayNotaries();
+                showLoading(false);
+            }, 300);
+        }
+
+        function sortNotaries(sortBy) {
+            filteredNotaries.sort((a, b) => {
+                switch(sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name);
+                    case 'canton':
+                        return a.canton.localeCompare(b.canton);
+                    case 'specialty':
+                        return a.specialties[0].localeCompare(b.specialties[0]);
+                    default:
+                        return a.id - b.id;
+                }
+            });
+        }
+
+        function displayNotaries() {
+            const notaryList = document.getElementById('notary-list');
+            const resultsCount = document.getElementById('results-count');
+            const pagination = document.getElementById('pagination');
+            
+            // Mettre à jour le compteur de résultats
+            resultsCount.textContent = `${filteredNotaries.length} notaire${filteredNotaries.length !== 1 ? 's' : ''} trouvé${filteredNotaries.length !== 1 ? 's' : ''}`;
+            
+            // Calculer les notaires à afficher pour la page courante
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const notariesToShow = filteredNotaries.slice(startIndex, endIndex);
+            
+            // Afficher les notaires
+            if (filteredNotaries.length === 0) {
+                notaryList.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; color: #ccc;"></i>
+                        <h3>Aucun notaire ne correspond à votre recherche</h3>
+                        <p>Essayez d'autres termes de recherche ou modifiez vos filtres.</p>
+                    </div>
+                `;
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let notariesHTML = '';
+            
+            notariesToShow.forEach(notary => {
+                notariesHTML += `
+                    <div class="notary-item">
+                        <div class="notary-avatar">
+                            <div class="avatar-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="notary-details">
+                            <h2 class="notary-name">${notary.name}</h2>
+                            <div class="notary-title">${notary.title}</div>
+                            
+                            <div class="contact-info">
+                                <div class="contact-line">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>${notary.address}</span>
+                                </div>
+                                <div class="contact-line">
+                                    <i class="fas fa-phone"></i>
+                                    <span>Tél: ${notary.phone}</span>
+                                </div>
+                                <div class="contact-line">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>Email: ${notary.email}</span>
+                                </div>
+                                <div class="contact-line">
+                                    <i class="fas fa-id-card"></i>
+                                    <span>N° RP: ${notary.rpNumber}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="specialties">
+                                ${notary.specialties.map(specialty => `<span class="specialty-tag">${specialty}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="notary-actions">
+                            <a href="tel:${notary.phone}" class="btn-primary">Appeler</a>
+                            <a href="mailto:${notary.email}" class="btn-secondary">Envoyer un email</a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            notaryList.innerHTML = notariesHTML;
+            
+            // Générer la pagination
+            generatePagination(pagination);
+        }
+
+        function generatePagination(paginationElement) {
+            const totalPages = Math.ceil(filteredNotaries.length / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                paginationElement.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '<ul class="pagination-list">';
+            
+            // Bouton précédent
+            if (currentPage > 1) {
+                paginationHTML += `<li><a href="#" class="page-link" data-page="${currentPage - 1}">Précédent</a></li>`;
+            }
+            
+            // Pages
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentPage) {
+                    paginationHTML += `<li><a href="#" class="page-link active">${i}</a></li>`;
+                } else if (
+                    i === 1 || 
+                    i === totalPages || 
+                    (i >= currentPage - 1 && i <= currentPage + 1)
+                ) {
+                    paginationHTML += `<li><a href="#" class="page-link" data-page="${i}">${i}</a></li>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    paginationHTML += `<li><span class="page-link">...</span></li>`;
+                }
+            }
+            
+            // Bouton suivant
+            if (currentPage < totalPages) {
+                paginationHTML += `<li><a href="#" class="page-link" data-page="${currentPage + 1}">Suivant</a></li>`;
+            }
+            
+            paginationHTML += '</ul>';
+            paginationElement.innerHTML = paginationHTML;
+            
+            // Ajouter les événements aux liens de pagination
+            paginationElement.querySelectorAll('.page-link[data-page]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    currentPage = parseInt(this.getAttribute('data-page'));
+                    displayNotaries();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+            document.getElementById('notary-list').style.display = show ? 'none' : 'block';
+        }
+
+        // Pour que la recherche "alessandro conti" fonctionne automatiquement
+        // Ajouter ce script dans la console ou l'exécuter au chargement
+        function autoSearchAlessandro() {
+            const searchInput = document.getElementById('global-search');
+            if (!searchInput.value) {
+                searchInput.value = 'alessandro conti';
+                performSearch();
+            }
+        }
+
+        // Décommenter la ligne ci-dessous pour activer la recherche automatique
+        // window.onload = autoSearchAlessandro;
+    </script>
+</body>
+</html>
